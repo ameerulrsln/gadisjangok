@@ -32,7 +32,7 @@ export default function Nav({ links }) {
   return (
     <header className={`site-nav ${hidden && !menuOpen ? 'is-hidden' : ''}`.trim()}>
       <a href="#home" className="nav-logo" onClick={close}>
-        <img src="/gadisjangok.PNG" alt="Gadis Jangok, back to top" width="936" height="452" />
+        <img src="/gadisjangok.PNG" alt="Gadis Jangok, back to top" width="929" height="457" />
       </a>
       <nav className="nav-links" aria-label="Main">
         {links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}

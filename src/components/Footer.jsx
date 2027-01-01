@@ -21,7 +21,7 @@ export default function Footer({ links }) {
         })}
       </svg>
       <div className="footer-in">
-        <img src="/gadisjangok.PNG" alt="Gadis Jangok" width="936" height="452" loading="lazy" />
+        <img src="/gadisjangok.PNG" alt="Gadis Jangok" width="929" height="457" loading="lazy" />
         <nav aria-label="Footer">
           {links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
