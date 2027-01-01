@@ -18,6 +18,7 @@ export const IMAGE_DIRS = {
   pastEvents: `${BASE}/events/past`,
   collabs: `${BASE}/collabs`,
   about: `${BASE}/about`,
+  team: `${BASE}/team`,
 }
 
 /** Build the public URL for a file in one of the IMAGE_DIRS folders. */

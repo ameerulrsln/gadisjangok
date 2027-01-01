@@ -1,5 +1,6 @@
 import { about } from '../data/about.js'
 import SmartImage from './SmartImage.jsx'
+import Team from './Team.jsx'
 
 export default function About() {
   return (
@@ -28,6 +29,7 @@ export default function About() {
           </ul>
         </div>
       </div>
+      <Team />
     </section>
   )
 }

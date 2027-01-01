@@ -11,6 +11,7 @@ only ever touch those two places — never the components.
 | Past Events | `src/data/pastEvents.js` | `public/images/events/past/` |
 | Collaborators | `src/data/collabs.js` | `public/images/collabs/` |
 | About | `src/data/about.js` | `public/images/about/` |
+| Team | `src/data/team.js` | `public/images/team/` |
 | Nav, social links, form endpoint | `src/data/site.js` | none |
 
 Each image folder has its own `README.md` listing the exact file names it expects.

@@ -124,6 +124,15 @@ img,svg{display:block}
 .facts li{background:var(--white);font-weight:700;padding:.4rem .9rem;clip-path:var(--cut)}
 .facts li:nth-child(even){rotate:2deg}.facts li:nth-child(odd){rotate:-1.5deg}
 
+/* Team: prints held up by a paper flower */
+.team{margin-top:clamp(4rem,8vw,6.5rem)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.team-card{position:relative;background:var(--white);padding:.7rem .7rem 1.2rem;box-shadow:3px 5px 0 rgba(59,18,48,.15);text-align:center}
+.team-card:nth-child(odd){rotate:-1.6deg}.team-card:nth-child(even){rotate:1.4deg;translate:0 1rem}
+.team-pin{position:absolute;z-index:1;top:-24px;left:14%;width:52px}
+.team-img{aspect-ratio:1;margin-bottom:1rem}
+.team-card h3{font-size:1.35rem}
+
 /* Gallery */
 .gallery{padding-bottom:clamp(5.5rem,10vw,8.5rem)!important}
 .gallery-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2.4rem}
@@ -201,6 +210,7 @@ img,svg{display:block}
   .w-card:first-child,.w-card:last-child:nth-child(even){display:flex}
   .w-card:first-child .w-img,.w-card:last-child:nth-child(even) .w-img{min-height:0;height:min(64vw,420px)}
   .about-frame{max-width:520px}
+  .team-grid{grid-template-columns:1fr 1fr;gap:2rem 1.1rem}
   .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(150px,40vw,270px)}
 }
 @media(max-width:620px){
