@@ -1,6 +1,7 @@
 import { upcomingEvents } from '../data/upcomingEvents.js'
 import { pastEvents } from '../data/pastEvents.js'
 import { social } from '../data/site.js'
+import PastEvents from './PastEvents.jsx'
 import SmartImage from './SmartImage.jsx'
 import { useTable } from '../hooks/useContent.js'
 
@@ -44,21 +45,7 @@ export default function Events() {
           <a className="link" href={social.instagram} target="_blank" rel="noreferrer">Follow @gadisjangok</a>
         </p>
 
-        {past.length > 0 && (
-          <>
-            <h2 className="title title-sm reveal">Where we've <em>popped up</em></h2>
-            <div className="past-grid">
-              {past.map((ev, i) => (
-                <article className="past-card reveal" key={`${ev.title}-${i}`}>
-                  <div className="past-img"><SmartImage src={ev.img} alt={ev.alt} art={ev.art} /></div>
-                  <h3>{ev.title}</h3>
-                  <p>{ev.date}</p>
-                  <p>{ev.loc}</p>
-                </article>
-              ))}
-            </div>
-          </>
-        )}
+        <PastEvents events={past} />
       </div>
     </section>
   )
