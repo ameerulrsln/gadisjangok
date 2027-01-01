@@ -1,14 +1,18 @@
-// Site-wide settings: navigation and form endpoint.
+// Site-wide settings: navigation, social links and form endpoint.
 
 export const navLinks = [
-  { href: '#home', label: 'Home' },
   { href: '#workshops', label: 'Workshops' },
   { href: '#about', label: 'About' },
   { href: '#gallery', label: 'Gallery' },
-  { href: '#contact', label: 'Events' },
+  { href: '#events', label: 'Events' },
   { href: '#collab', label: 'Collabs' },
-  { href: '#contactus', label: 'Contact' },
 ]
+
+export const social = {
+  instagram: 'https://www.instagram.com/gadisjangok/',
+  tiktok: 'https://www.tiktok.com/@gadisjangok',
+  whatsapp: 'https://wa.me/60142945456',
+}
 
 // Feedback form → Google Sheets Apps Script endpoint
 export const SHEET_URL =

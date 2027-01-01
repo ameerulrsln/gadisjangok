@@ -6,5 +6,5 @@ Drop the framed portrait here. Edit `src/data/about.js` to change the alt text.
 |---|---|
 | `about.jpg` | About section frame |
 
-Displayed in a 4:5 portrait frame — a vertical crop looks best.
-Until it exists, the frame shows the 🌸 emoji placeholder.
+Displayed in a 14:15 frame, so a nearly square crop looks best.
+Until it exists, the frame shows the beach hut illustration.

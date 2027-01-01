@@ -1,4 +1,4 @@
-// Index of the site's content. Each section owns its own file — edit those,
+// Index of the site's content. Each section owns its own file. Edit those,
 // not this one. This barrel just re-exports them so any import style works.
 //
 //   Section              Data file            Image folder
@@ -9,7 +9,7 @@
 //   Past Events          pastEvents.js        public/images/events/past/
 //   Collaborators        collabs.js           public/images/collabs/
 //   About                about.js             public/images/about/
-//   Nav + form endpoint  site.js              —
+//   Nav + form endpoint  site.js              (none)
 //
 // See IMAGES.md in the project root for the full guide to swapping photos.
 
@@ -19,5 +19,5 @@ export { upcomingEvents } from './upcomingEvents.js'
 export { pastEvents } from './pastEvents.js'
 export { collabSlides } from './collabs.js'
 export { about } from './about.js'
-export { navLinks, SHEET_URL } from './site.js'
-export { img, IMAGE_DIRS, PLACEHOLDER } from './images.js'
+export { navLinks, SHEET_URL, social } from './site.js'
+export { img, IMAGE_DIRS } from './images.js'

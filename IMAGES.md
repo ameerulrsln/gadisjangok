@@ -11,7 +11,7 @@ only ever touch those two places — never the components.
 | Past Events | `src/data/pastEvents.js` | `public/images/events/past/` |
 | Collaborators | `src/data/collabs.js` | `public/images/collabs/` |
 | About | `src/data/about.js` | `public/images/about/` |
-| Nav + form endpoint | `src/data/site.js` | — |
+| Nav, social links, form endpoint | `src/data/site.js` | none |
 
 Each image folder has its own `README.md` listing the exact file names it expects.
 
@@ -52,16 +52,27 @@ Pass `null` instead of a file name:
 img('gallery', null)
 ```
 
-## Placeholders
+## Illustrations while you wait for photos
 
-Missing or not-yet-added images never show a broken-image icon. `SmartImage`
-(`src/components/SmartImage.jsx`) falls back to that section's placeholder
-gradient or emoji, so the site always looks intentional while you gather photos.
-The collaborator carousel goes one better and prints the exact path it wants.
+Missing photos never show a broken-image icon. `SmartImage`
+(`src/components/SmartImage.jsx`) shows a cut-paper illustration until the real
+file exists, then swaps to the photo by itself.
 
-Placeholder gradients come from `PLACEHOLDER` in `src/data/images.js` and follow
-the site palette (Papaya Whip / Cool Horizon / Grapefruit Pink) — use those rather
-than hardcoding hex values in data files.
+Each card picks its illustration with `art` in the data file:
+
+| `art` | Shows |
+|---|---|
+| `batik` | Cloth being painted, with dye cups |
+| `zine` | Folded zine and scissors |
+| `flowers` | Paper flower bouquet |
+| `cloth` | Batik drying on a line (tall) |
+| `crochet` | Granny squares and yarn |
+| `spread` | Open zine (wide) |
+| `makers` | Women making things at a table (wide) |
+| `jar` | Paper flowers in a jar |
+| `hut` | The beach hut with your banner |
+
+The drawings are in `src/components/art/`. Colours and style rules are in `DESIGN.md`.
 
 ## Image tips
 

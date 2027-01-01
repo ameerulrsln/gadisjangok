@@ -1,34 +1,33 @@
 import { useEffect } from 'react'
 
-/**
- * Reveals elements with the `.reveal` class as they scroll into view by adding
- * `.is-visible`. Uses a single IntersectionObserver. Elements added later (e.g.
- * after data loads) are picked up on the next call since we re-query each mount.
- */
+/** Adds .is-visible to each .reveal element as it scrolls into view. */
 export default function useScrollReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
-
-    // No IntersectionObserver (or reduced motion) → just show everything.
+    const show = (el) => el.classList.add('is-visible')
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    if (reduced || typeof IntersectionObserver === 'undefined') {
-      els.forEach((el) => el.classList.add('is-visible'))
-      return
+    const observer =
+      reduced || typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(
+            (entries) =>
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return
+                show(entry.target)
+                observer.unobserve(entry.target)
+              }),
+            { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+          )
+
+    const scan = () =>
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => (observer ? observer.observe(el) : show(el)))
+    scan()
+
+    // Content from Supabase arrives after the first render and needs revealing too.
+    const added = new MutationObserver(scan)
+    added.observe(document.getElementById('main') || document.body, { childList: true, subtree: true })
+    return () => {
+      added.disconnect()
+      observer?.disconnect()
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-    )
-
-    els.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
   }, [])
 }

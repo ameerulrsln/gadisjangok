@@ -1,9 +1,10 @@
 import { upcomingEvents } from '../data/upcomingEvents.js'
 import { pastEvents } from '../data/pastEvents.js'
+import { social } from '../data/site.js'
 import SmartImage from './SmartImage.jsx'
 import { useTable } from '../hooks/useContent.js'
 
-// Map a DB row to the shape EventCard already renders.
+// Map a DB row to the shape used below.
 const fromDb = (ev) => ({
   img: ev.image_url,
   alt: ev.image_alt || ev.title,
@@ -12,60 +13,52 @@ const fromDb = (ev) => ({
   loc: ev.location,
 })
 
-function EventCard({ ev, status, index = 0 }) {
-  return (
-    <div className="ev-card reveal" style={{ transitionDelay: `${index * 80}ms` }}>
-      <div className="ev-img" style={{ background: ev.bg }}>
-        <SmartImage src={ev.img} alt={ev.alt} />
-        <span className={`ev-status ${status}`}>{status === 'upcoming' ? 'Upcoming' : 'Past'}</span>
-      </div>
-      <div className="ev-body">
-        <div className="ev-date">{ev.date}</div>
-        <div className="ev-title">{ev.title}</div>
-        <div className="ev-loc">{ev.loc}</div>
-      </div>
-    </div>
-  )
-}
-
 export default function Events() {
-  const dbEvents = useTable('events', { fallback: null })
-  const hasDb = Array.isArray(dbEvents) && dbEvents.length > 0 && dbEvents[0].kind !== undefined
-  const upcoming = hasDb
-    ? dbEvents.filter((e) => e.kind === 'upcoming').map(fromDb)
-    : upcomingEvents
-  const past = hasDb ? dbEvents.filter((e) => e.kind === 'past').map(fromDb) : pastEvents
+  const rows = useTable('events', { fallback: null })
+  const hasDb = rows?.length > 0
+  const upcoming = hasDb ? rows.filter((e) => e.kind === 'upcoming').map(fromDb) : upcomingEvents
+  const past = hasDb ? rows.filter((e) => e.kind === 'past').map(fromDb) : pastEvents
 
   return (
-    <section id="contact">
+    <section id="events" className="events">
       <div className="container">
-        <div style={{ marginBottom: '3.5rem' }}>
-          <div className="reveal">
-            <span className="section-label">What's On</span>
-            <h2 className="section-title">
-              Upcoming <em>Events</em>
-            </h2>
-          </div>
-          <div className="events-grid">
+        <h2 className="title reveal">Upcoming <em>events</em></h2>
+        {upcoming.length ? (
+          <ul className="up-list">
             {upcoming.map((ev, i) => (
-              <EventCard ev={ev} status="upcoming" index={i} key={i} />
+              <li className="up-row cut reveal" key={`${ev.title}-${i}`}>
+                <div className="up-img"><SmartImage src={ev.img} alt={ev.alt} art={ev.art} /></div>
+                <div className="up-main">
+                  <h3>{ev.title}</h3>
+                  {ev.loc && <p>{ev.loc}</p>}
+                </div>
+                <p className="up-date">{ev.date || 'Date coming soon'}</p>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        ) : (
+          <p className="lead reveal">Nothing on the calendar yet. New dates go up on Instagram first.</p>
+        )}
+        <p className="up-note reveal">
+          Want to know when a date is set?{' '}
+          <a className="link" href={social.instagram} target="_blank" rel="noreferrer">Follow @gadisjangok</a>
+        </p>
 
-        <div>
-          <div className="reveal">
-            <span className="section-label">Looking Back</span>
-            <h2 className="section-title">
-              Past <em>Events</em>
-            </h2>
-          </div>
-          <div className="events-grid">
-            {past.map((ev, i) => (
-              <EventCard ev={ev} status="past" index={i} key={i} />
-            ))}
-          </div>
-        </div>
+        {past.length > 0 && (
+          <>
+            <h2 className="title title-sm reveal">Where we've <em>popped up</em></h2>
+            <div className="past-grid">
+              {past.map((ev, i) => (
+                <article className="past-card reveal" key={`${ev.title}-${i}`}>
+                  <div className="past-img"><SmartImage src={ev.img} alt={ev.alt} art={ev.art} /></div>
+                  <h3>{ev.title}</h3>
+                  <p>{ev.date}</p>
+                  <p>{ev.loc}</p>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   )

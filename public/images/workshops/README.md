@@ -8,5 +8,5 @@ Drop workshop photos here. Edit `src/data/workshops.js` to change titles/text.
 | `zine.jpg` | Zine Workshop |
 | `flower.jpg` | Flower Making |
 
-Shown at 220px tall, full card width — landscape crops look best.
-Until a file exists, the card shows its placeholder gradient.
+Landscape crops look best. The first workshop gets the large card.
+Until a file exists, the card shows its illustration.

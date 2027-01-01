@@ -1,25 +1,29 @@
-import { useState } from 'react'
-import { SHEET_URL } from '../data/site.js'
+import { useRef, useState } from 'react'
+import { SHEET_URL, social } from '../data/site.js'
 import { supabase, supabaseReady } from '../lib/supabase.js'
+import { Letter } from './art/scenes.jsx'
 
 export default function ContactUs() {
   const [name, setName] = useState('')
   const [msg, setMsg] = useState('')
-  const [sending, setSending] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const [errors, setErrors] = useState({})
+  const [status, setStatus] = useState('idle') // idle | sending | sent | failed
+  const nameRef = useRef(null)
+  const msgRef = useRef(null)
 
-  async function submitFeedback() {
+  async function submit(e) {
+    e.preventDefault()
     const trimmedName = name.trim()
     const trimmedMsg = msg.trim()
-
-    if (!trimmedName || !trimmedMsg) {
-      alert('Please fill in both fields.')
-      return
+    const found = {
+      ...(trimmedName ? {} : { name: 'Please tell us your name.' }),
+      ...(trimmedMsg ? {} : { msg: 'Please write a short message.' }),
     }
+    setErrors(found)
+    if (found.name) return nameRef.current.focus()
+    if (found.msg) return msgRef.current.focus()
 
-    setSending(true)
-    setSuccess(false)
-
+    setStatus('sending')
     try {
       if (supabaseReady) {
         // Primary path: save into the contact_messages table.
@@ -36,77 +40,76 @@ export default function ContactUs() {
       }
       setName('')
       setMsg('')
-      setSuccess(true)
+      setStatus('sent')
     } catch (err) {
-      alert('Failed to send feedback. Please try again.')
       console.error(err)
-    } finally {
-      setSending(false)
+      setStatus('failed')
     }
   }
 
-  return (
-    <section id="contactus">
-      <div className="container">
-        <div className="cu-inner reveal">
-          <span className="section-label">Get In Touch</span>
-          <h2 className="section-title">
-            Say <em>Hello</em> <span className="title-mark" aria-hidden="true">✦</span>
-          </h2>
-          <p className="section-desc" style={{ margin: '0 auto', textAlign: 'center' }}>
-            Have questions, ideas, or just want to say hi? Leave us your name and a little note —
-            we read every single one.
-          </p>
+  // Hands the typed message to WhatsApp, so a failed send never loses it.
+  const whatsappDraft = `${social.whatsapp}?text=${encodeURIComponent(`Hi, I'm ${name.trim()}. ${msg.trim()}`)}`
 
-          <div className="cu-form">
-            <div className="cu-field">
-              <label htmlFor="cu-name">Your Name</label>
-              <input
-                type="text"
-                id="cu-name"
-                placeholder="e.g. Aliah "
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </div>
-            <div className="cu-field">
-              <label htmlFor="cu-msg">Your Feedback / Message</label>
-              <textarea
-                id="cu-msg"
-                placeholder="Tell us anything — what you loved, what you'd like to see, or just drop a kind word."
-                value={msg}
-                onChange={(e) => setMsg(e.target.value)}
-                required
-              ></textarea>
-            </div>
-            <button
-              type="button"
-              className="cu-submit"
-              onClick={submitFeedback}
-              disabled={sending}
-            >
-              {sending ? 'Sending...' : 'Send Feedback  →'}
-            </button>
-            {success && (
-              <div className="cu-success">
-                Thank you so much! We got your message and will read it with love.
-              </div>
+  return (
+    <section id="contact" className="contact">
+      <div className="container contact-grid">
+        <div className="contact-side reveal">
+          <h2 className="title">Say <em>hello</em></h2>
+          <p className="lead">
+            Questions, ideas, or just want to say hi? Leave your name and a little note. We read every
+            single one.
+          </p>
+          <Letter />
+          <ul className="socials">
+            <li><a className="link" href={social.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
+            <li><a className="link" href={social.tiktok} target="_blank" rel="noreferrer">TikTok</a></li>
+            <li><a className="link" href={social.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <form className="cu-form cut reveal" onSubmit={submit} noValidate>
+          <label htmlFor="cu-name">Your name</label>
+          <input
+            id="cu-name"
+            ref={nameRef}
+            type="text"
+            autoComplete="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? 'cu-name-err' : undefined}
+          />
+          {errors.name && <p className="cu-err" id="cu-name-err">{errors.name}</p>}
+
+          <label htmlFor="cu-msg">Your message</label>
+          <textarea
+            id="cu-msg"
+            ref={msgRef}
+            rows="5"
+            placeholder="What you loved, what you'd like to see, or just a kind word."
+            value={msg}
+            onChange={(e) => setMsg(e.target.value)}
+            aria-invalid={!!errors.msg}
+            aria-describedby={errors.msg ? 'cu-msg-err' : undefined}
+          ></textarea>
+          {errors.msg && <p className="cu-err" id="cu-msg-err">{errors.msg}</p>}
+
+          <button type="submit" className="btn btn-main" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending your note...' : 'Send your note'}
+          </button>
+
+          <div role="status">
+            {status === 'sent' && (
+              <p className="cu-note">Thank you so much! We got your message and will read it with love.</p>
+            )}
+            {status === 'failed' && (
+              <p className="cu-note cu-note-bad">
+                Your note didn't go through. It's still here, so you can try again or{' '}
+                <a className="link" href={whatsappDraft} target="_blank" rel="noreferrer">send it on WhatsApp</a>.
+              </p>
             )}
           </div>
-
-          <div className="social-row" style={{ marginTop: '2.5rem' }}>
-            <a href="https://www.instagram.com/gadisjangok/" target="_blank" rel="noreferrer" className="soc-btn">
-              Instagram
-            </a>
-            <a href="https://www.tiktok.com/@gadisjangok" target="_blank" rel="noreferrer" className="soc-btn">
-              TikTok
-            </a>
-            <a href="https://wa.me/60142945456" target="_blank" rel="noreferrer" className="soc-btn">
-              WhatsApp Us
-            </a>
-          </div>
-        </div>
+        </form>
       </div>
     </section>
   )

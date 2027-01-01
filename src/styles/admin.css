@@ -1,4 +1,6 @@
 /* Admin panel styles (loaded after global.css) */
+:root{--rose:#f3a69e;--rose-dark:#af4136;--rose-deep:#873126;--cream:#fff6e8;--text:#302f29;--text-light:#6c6259;--font-head:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;--shadow:0 18px 50px rgba(92,48,64,.14)}
+body{background:var(--cream);color:var(--text)}
 .admin-boot{min-height:100vh;display:grid;place-items:center;font-family:var(--font-body);color:var(--text-light);padding:2rem;text-align:center}
 
 /* ---------- Login ---------- */
@@ -133,15 +135,3 @@ nav.admin-nav-center{grid-area:tabs;position:static;width:auto;min-width:0;paddi
 @media(max-width:560px){.admin-row-meta i:nth-child(n+4){display:none}}
 
 @media(prefers-reduced-motion:reduce){.admin-nav,.admin-panel,.admin-login-card{animation:none}.admin-tab-pill,.admin-tab,.admin-nav-link,.admin-nav-signout,.admin-row,.admin-submit{transition:none}}
-
-/* Reports section on the public site */
-#reports{background:#fffaf2}
-.reports-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.6rem}
-.report-card{background:#fffdf7;border:1px solid #e2d1be;border-radius:20px;overflow:hidden;box-shadow:4px 5px 0 #e2d1be66;transition:transform .35s ease,box-shadow .35s ease}
-.report-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.report-img{height:210px;overflow:hidden}
-.report-img img,.report-img .image-icon{width:100%;height:100%;object-fit:cover;display:block}
-.report-body{padding:1.5rem}
-.report-date{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--rose-dark)}
-.report-title{font-family:var(--font-head);font-size:1.25rem;color:var(--text);margin:.35rem 0 .5rem}
-.report-text{font-size:.88rem;color:var(--text-light);line-height:1.7}

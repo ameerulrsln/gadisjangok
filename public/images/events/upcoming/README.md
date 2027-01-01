@@ -9,5 +9,5 @@ Edit `src/data/upcomingEvents.js` to change dates, titles and venues.
 | `upcoming-2.jpg` | 2nd upcoming event card |
 | `upcoming-3.jpg` | 3rd upcoming event card |
 
-Shown at 200px tall, full card width. When the event is over, move its block
+Shown as a small landscape picture beside the event name. When the event is over, move its block
 into `src/data/pastEvents.js` and its photo into `../past/`.

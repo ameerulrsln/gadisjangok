@@ -1,35 +1,36 @@
-// UPCOMING EVENTS section (#contact → "Upcoming Events")
+// UPCOMING EVENTS section (#events → "Upcoming Events")
 // Images live in: public/images/events/upcoming/
 //
 // To announce a new event: copy a block below, drop its poster into that folder,
 // and point img() at the file name. Remove a block to drop the event.
+// `date: null` shows "Date coming soon". Write it like '14 June 2026 · 2PM–5PM'.
 // When an event has passed, move its block into pastEvents.js.
 
-import { img, PLACEHOLDER } from './images.js'
+import { img } from './images.js'
 
 export const upcomingEvents = [
   {
-    bg: PLACEHOLDER.coral,
     img: img('upcomingEvents', 'upcoming-1.jpg'),
+    art: 'batik',
     alt: 'Batik Painting Session poster',
-    date: '📅 Date · Time',
+    date: null,
     title: 'Batik Painting Session',
-    loc: '📍 Venue Name, Kuala Terengganu',
+    loc: 'Kuala Terengganu',
   },
   {
-    bg: PLACEHOLDER.blue,
     img: img('upcomingEvents', 'upcoming-2.jpg'),
+    art: 'zine',
     alt: 'Zine Making Workshop poster',
-    date: '📅 Date · Time',
+    date: null,
     title: 'Zine Making Workshop',
-    loc: '📍 Venue Name, Kuala Terengganu',
+    loc: 'Kuala Terengganu',
   },
   {
-    bg: PLACEHOLDER.peach,
     img: img('upcomingEvents', 'upcoming-3.jpg'),
+    art: 'flowers',
     alt: 'Flower Making Day poster',
-    date: '📅 Date · Time',
+    date: null,
     title: 'Flower Making Day',
-    loc: '📍 Venue Name, Kuala Terengganu',
+    loc: 'Kuala Terengganu',
   },
 ]
